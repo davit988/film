@@ -1,15 +1,22 @@
-import { RouterProvider } from 'react-router-dom'
-import './css/App.css'
-import { router } from './routes/route'
+import { RouterProvider } from "react-router-dom";
+import { router } from "./routes/route";
+
+import "./css/App.css";
+import { Provider } from "react-redux";
+import store from "../store/store";
+
+
 
 function App() {
-
-
   return (
-  <>
-  <RouterProvider router={router}/>
-  </>
-  )
+    <>
+    <Provider store={store}>
+
+      <RouterProvider router={router} />
+    </Provider>
+   
+    </>
+  );
 }
 
-export default App
+export default App;
