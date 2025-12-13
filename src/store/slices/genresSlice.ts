@@ -29,7 +29,7 @@ const genreSlice = createSlice({
   initialState,
   reducers: {},
   extraReducers: (builder) => {
-    builder.addCase(getGenresThunk.pending, (state, action) => {
+    builder.addCase(getGenresThunk.pending, (state, ) => {
       state.isPending = true;
     });
     builder.addCase(
