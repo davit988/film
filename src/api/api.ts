@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { IGetGenresResponseType } from "./api.types";
+import type { IGetFilmLists, IGetGenresResponseType } from "./api.types";
 
 class FilmsAPI {
 
@@ -13,6 +13,16 @@ class FilmsAPI {
   getGeneres() {
     return this.axiosConfig().get<IGetGenresResponseType>(
       `/genre/movie/list?api_key=${this.#apiKey}&language=en-US`
+    );
+  }
+  getFilmLists(pageCount: number) {
+    return this.axiosConfig().get<IGetFilmLists>(
+      `discover/movie?api_key=${this.#apiKey}&language=en-US&page=${pageCount}`
+    );
+  }
+  getSearchFilmsList(text = '') {
+    return this.axiosConfig().get<IGetFilmLists>(
+      `search/movie?api_key=${this.#apiKey}&query=${text}`
     );
   }
 }
