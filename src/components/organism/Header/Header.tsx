@@ -3,18 +3,10 @@ import { getGenresThunk } from "../../../store/slices/genresSlice";
 import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 import { changetext } from "../../../store/slices/filmsSlice";
 
-import {
-  AppBar,
-  Box,
-  Toolbar,
-  Typography,
-  Container,
-  Button,
-} from "@mui/material";
+import { AppBar, Box, Toolbar, Container, Button } from "@mui/material";
 
 import AdbIcon from "@mui/icons-material/Adb";
-
-const pages = ["Products", "Pricing", "Blog"];
+import { HeaderLeft } from "../../molecules/HeaderLeft/HeaderLeft";
 
 export function Header() {
   const dispatch = useAppDispatch();
@@ -36,52 +28,59 @@ export function Header() {
 
   return (
     <>
-      <AppBar position="sticky">
-        <Container maxWidth="xl">
+      <Container maxWidth="xl">
+        <AppBar position="sticky" sx={{ background: "transparent" }}>
           <Toolbar disableGutters>
-            <AdbIcon sx={{ display: { xs: "none", md: "flex" }, mr: 1 }} />
-            <Typography
-              variant="h6"
-              noWrap
-              component="a"
-              href="#app-bar-with-responsive-menu"
+            <Box
               sx={{
-                mr: 2,
-                display: { xs: "none", md: "flex" },
-                fontFamily: "monospace",
-                fontWeight: 700,
-                letterSpacing: ".3rem",
-                color: "inherit",
-                textDecoration: "none",
+                width: "100%",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                padding: "5px 30px",
+                background: "#0d0133ff",
+                borderRadius: "15px",
+                border: "2px solid #3c0068ff",
+                boxShadow: "0 10px 19px #d900fb2e",
               }}
             >
-              Film
-            </Typography>
-
-            <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
-              {pages.map((page) => (
-                <Button
-                  key={page}
-                  sx={{ my: 2, color: "white", display: "block" }}
-                >
-                  {page}
-                </Button>
-              ))}
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <AdbIcon sx={{ display: { xs: "none", md: "flex" }, mr: 1 }} />
+                <HeaderLeft />
+              </Box>
+              <Box sx={{ flexGrow: 0 }}>
+                <input
+                  style={{
+                    padding: "5px 7px",
+                    borderRadius: "15px",
+                  }}
+                  value={searchText}
+                  onChange={(e) => dispatch(changetext(e.target.value))}
+                />
+              </Box>
             </Box>
-            <Box sx={{ flexGrow: 0 }}>
-              <input
-                value={searchText}
-                onChange={(e) => dispatch(changetext(e.target.value))}
-              />
-            </Box>
-          </Toolbar>
-        </Container>
-      </AppBar>
-      <Box>
-        {genres.map((gener) => {
-          return <button>{gener.name}</button>;
-        })}
-      </Box>
+          </Toolbar>{" "}
+        </AppBar>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            flexWrap: "wrap",
+            padding: "15px",
+          }}
+        >
+          {genres.map((gener) => {
+            return <Button>{gener.name}</Button>;
+          })}
+        </Box>
+      </Container>
     </>
   );
 }

@@ -1,8 +1,12 @@
-.home{
-    display: flex; justify-content: center;align-items: center;flex-wrap: wrap; gap: 20px;
+.home {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
-.films{
-    width: 300px;
-    border: 2px solid grey;
+.films {
+  width: 300px;
+  border: 2px solid grey;
 }

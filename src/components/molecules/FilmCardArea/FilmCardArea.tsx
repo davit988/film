@@ -1,30 +1,23 @@
-import {
-  CardActionArea,
-  CardContent,
-  CardMedia,
-  Typography,
-} from "@mui/material";
-import React from "react";
+import { Box, CardActionArea, CardContent, Typography } from "@mui/material";
+
 import { FilmsCardImg } from "../../atoms/FilmsCardImg/FilmsCardImg";
 import { FilmsCardAreaTitle } from "../../atoms/FilmsCardAreaTitle/FilmsCardAreaTitle";
-interface IFilmsPropsType {
-  title: string;
-  img: string;
-}
+import { NavLink } from "react-router-dom";
 
 export const FilmCardArea = ({ films }: any) => {
   return (
     <>
-      <CardActionArea>
-        <FilmsCardImg films={films.img} />
-        <CardContent>
-          <FilmsCardAreaTitle films={films.title} />
-          <Typography variant="body2" sx={{ color: "#fff" }}>
-            Lizards are a widespread group of squamate reptiles, with over 6,000
-            species, ranging across all continents except Antarctica
-          </Typography>
-        </CardContent>
-      </CardActionArea>
+      <Box component={NavLink} to={`/film/${films.id}`}>
+        <CardActionArea>
+          <FilmsCardImg films={films.img} />
+          <CardContent>
+            <FilmsCardAreaTitle films={films.title} />
+            <Typography variant="body2" sx={{ color: "#fff" }}>
+              Lizards are a widespread group of squamate reptiles, with over
+            </Typography>
+          </CardContent>
+        </CardActionArea>
+      </Box>
     </>
   );
 };

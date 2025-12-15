@@ -1,10 +1,14 @@
-import { Typography } from '@mui/material'
-import React from 'react'
+import { Typography } from "@mui/material";
 
-export const FilmsCardAreaTitle = ({films} : any) => {
+export const FilmsCardAreaTitle = ({ films }: any) => {
   return (
-    <Typography gutterBottom variant="h5" component="div" sx={{color : '#fff'}}>
-            {films}
-          </Typography>
-  )
-}
+    <Typography
+      gutterBottom
+      variant="h5"
+      component="div"
+      sx={{ color: "#fff" }}
+    >
+      {films}
+    </Typography>
+  );
+};

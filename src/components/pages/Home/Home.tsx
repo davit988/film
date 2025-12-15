@@ -2,40 +2,58 @@ import { useEffect } from "react";
 import { chanePage, getFilmListThunk } from "../../../store/slices/filmsSlice";
 import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 
-import "./Home.css";
 import { FilmCard } from "../../organism/FilmCard/FilmCard";
-import { Box, Container } from "@mui/material";
+import { Box, Container, Pagination } from "@mui/material";
+import "./Home.css";
 
-const imgUrl = "https://image.tmdb.org/t/p/w200/";
 export const Home = () => {
-  const { films, page } = useAppSelector((state) => state.filmsData);
-
+  const { films, page, filmsCount } = useAppSelector(
+    (state) => state.filmsData
+  );
   const dispatch = useAppDispatch();
+
+  const pagCount = Math.round(filmsCount / 20);
 
   useEffect(() => {
     window.scrollTo(0, 0);
     dispatch(getFilmListThunk(page));
   }, [page]);
-  // display: flex, justify-content: center,align-items: center,flex-wrap: 'wrap', gap: '20px',
+
   return (
     <Box>
-        <Container maxWidth="xl">
-             <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: "20px",
-        }}
-      >
-        {films.map((film) => {
-          return <FilmCard film={film} />;
-        })}
-        <button onClick={() => dispatch(chanePage())}>NextPage</button>
-      </Box>
-        </Container>
-     
+      <Container maxWidth="xl">
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            flexDirection: "column",
+            gap: "30px",
+            padding: "50px 0",
+          }}
+        >
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: "20px",
+            }}
+          >
+            {films.map((film) => {
+              return <FilmCard film={film} />;
+            })}
+          </Box>
+
+          <Pagination
+            count={pagCount}
+            color="secondary"
+            defaultPage={page}
+            onChange={(e, page) => dispatch(chanePage(page))}
+          />
+        </Box>
+      </Container>
     </Box>
   );
 };

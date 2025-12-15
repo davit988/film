@@ -1,21 +1,21 @@
 import { createBrowserRouter } from "react-router-dom";
-import  { Layout } from "../../components/templates/Layout/Layout";
+import { Layout } from "../../components/templates/Layout/Layout";
 import { Home } from "../../components/pages/Home/Home";
+import { AboutFilm } from "../../components/organism/AboutFilm/AboutFilm";
 
 export const router = createBrowserRouter([
-    {
-        path : "/",
-        element : <Layout />,
-        children : [
-            {
-                index : true,
-                 element : <Home/>,
-            },
-            {
-                path : '/film/:id',
-                element : <>Fillm BY Id</>
-            }
-            
-        ]
-    }
-])
+  {
+    path: "/",
+    element: <Layout />,
+    children: [
+      {
+        index: true,
+        element: <Home />,
+      },
+      {
+        path: "/film/:id",
+        element: <AboutFilm />,
+      },
+    ],
+  },
+]);
